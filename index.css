@@ -1,0 +1,118 @@
+import { Section, Headline, Subheadline, Button, FadeIn } from '../components/UI';
+import { BRAND } from '../constants';
+import { Shield, Heart, Award, Users, MessageCircle } from 'lucide-react';
+import { motion } from 'motion/react';
+import { useEffect } from 'react';
+import { SEO_DATA } from '../seo';
+
+export default function About() {
+  useEffect(() => {
+    document.title = SEO_DATA.about.title;
+  }, []);
+
+  return (
+    <div className="bg-black text-white">
+      <Section className="pt-40 pb-20 bg-zinc-950">
+        <div className="grid lg:grid-cols-2 gap-16 items-center">
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8 }}
+          >
+            <span className="text-[#9012A1] font-bold uppercase tracking-widest mb-4 block">Nossa História</span>
+            <Headline>MAIS QUE ESTÉTICA, UM RESGATE DA SUA MELHOR VERSÃO.</Headline>
+            <div className="space-y-6 text-zinc-400 text-lg leading-relaxed">
+              <p>
+                O {BRAND.name} nasceu de um desejo profundo: transformar a forma como as pessoas se enxergam no espelho, unindo a precisão da ciência à sensibilidade do cuidado humano.
+              </p>
+              <p>
+                Fundado por especialistas apaixonados pela estética regenerativa, nosso centro em {BRAND.city} tornou-se referência por um motivo simples: não acreditamos em padrões impostos, mas sim na beleza única de cada indivíduo.
+              </p>
+              <p>
+                Ao longo dos anos, desenvolvemos protocolos exclusivos que priorizam a naturalidade. Aqui, você não encontrará resultados artificiais. Nosso compromisso é com a sofisticação e o equilíbrio.
+              </p>
+            </div>
+          </motion.div>
+          <div className="relative">
+            <div className="aspect-[4/5] rounded-3xl overflow-hidden border border-white/10">
+              <img 
+                src="https://picsum.photos/seed/clinic-team/800/1000" 
+                alt="Nossa Clínica" 
+                className="w-full h-full object-cover"
+                referrerPolicy="no-referrer"
+              />
+            </div>
+            <div className="absolute -bottom-8 -left-8 bg-[#9012A1] p-8 rounded-2xl shadow-2xl hidden md:block">
+              <p className="text-4xl font-black">+1.500</p>
+              <p className="text-sm uppercase tracking-widest font-bold">Vidas Transformadas</p>
+            </div>
+          </div>
+        </div>
+      </Section>
+
+      <Section>
+        <div className="text-center mb-16">
+          <Headline>NOSSOS VALORES</Headline>
+          <Subheadline className="mx-auto">O que nos guia em cada atendimento.</Subheadline>
+        </div>
+        <div className="grid md:grid-cols-3 gap-8">
+          {[
+            { icon: <Shield className="w-10 h-10 text-[#9012A1]" />, title: "Segurança Total", desc: "Protocolos rigorosos e produtos de marcas líderes mundiais com registro ANVISA." },
+            { icon: <Heart className="w-10 h-10 text-[#9012A1]" />, title: "Humanização", desc: "Você não é apenas um paciente, é uma história que cuidamos com todo respeito e carinho." },
+            { icon: <Award className="w-10 h-10 text-[#9012A1]" />, title: "Naturalidade", desc: "Nosso objetivo é realçar o que você já tem de melhor, sem exageros ou artificialismos." }
+          ].map((val, i) => (
+            <FadeIn key={i}>
+              <div className="bg-zinc-900 p-10 rounded-3xl border border-white/5 text-center h-full">
+                <div className="mb-6 flex justify-center">{val.icon}</div>
+                <h3 className="text-2xl font-bold mb-4">{val.title}</h3>
+                <p className="text-zinc-400">{val.desc}</p>
+              </div>
+            </FadeIn>
+          ))}
+        </div>
+      </Section>
+
+      <Section className="bg-zinc-950">
+        <div className="grid lg:grid-cols-2 gap-20 items-center">
+          <div className="grid grid-cols-2 gap-4">
+            <img src="https://picsum.photos/seed/b1/400/400" alt="Bastidores" className="rounded-2xl" referrerPolicy="no-referrer" />
+            <img src="https://picsum.photos/seed/b2/400/400" alt="Bastidores" className="rounded-2xl mt-8" referrerPolicy="no-referrer" />
+            <img src="https://picsum.photos/seed/b3/400/400" alt="Bastidores" className="rounded-2xl -mt-8" referrerPolicy="no-referrer" />
+            <img src="https://picsum.photos/seed/b4/400/400" alt="Bastidores" className="rounded-2xl" referrerPolicy="no-referrer" />
+          </div>
+          <div>
+            <Headline>TECNOLOGIA E CONFORTO</Headline>
+            <Subheadline>
+              Investimos constantemente nas melhores tecnologias do mercado para garantir procedimentos mais rápidos, eficazes e confortáveis.
+            </Subheadline>
+            <div className="space-y-4 mb-10">
+              <div className="flex items-center gap-4 text-lg">
+                <Users className="text-[#9012A1]" /> Equipe em constante atualização
+              </div>
+              <div className="flex items-center gap-4 text-lg">
+                <Shield className="text-[#9012A1]" /> Ambiente esterilizado e seguro
+              </div>
+              <div className="flex items-center gap-4 text-lg">
+                <Heart className="text-[#9012A1]" /> Atendimento VIP e personalizado
+              </div>
+            </div>
+            <Button href={`https://wa.me/${BRAND.whatsapp}`}>
+              CONHECER A CLÍNICA
+            </Button>
+          </div>
+        </div>
+      </Section>
+
+      <Section className="text-center">
+        <div className="max-w-3xl mx-auto">
+          <span className="text-[#9012A1] font-bold uppercase tracking-widest mb-4 block">Responsável Técnica</span>
+          <h2 className="text-4xl font-black mb-4">{BRAND.responsible.split(' - ')[0]}</h2>
+          <p className="text-xl text-zinc-400 mb-8">{BRAND.responsible.split(' - ')[1]}</p>
+          <p className="text-zinc-500 italic">
+            "Minha missão é devolver o brilho nos olhos de cada paciente que confia em nosso trabalho. A estética é uma ferramenta de bem-estar e saúde mental."
+          </p>
+        </div>
+      </Section>
+    </div>
+  );
+}

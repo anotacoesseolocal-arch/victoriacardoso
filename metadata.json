@@ -1,0 +1,5 @@
+{
+  "name": "MídiaWeb Local - Estética de Alta Performance",
+  "description": "Landing page de alta conversão para centros estéticos premium, focada em agendamentos e autoridade.",
+  "requestFramePermissions": ["geolocation"]
+}
